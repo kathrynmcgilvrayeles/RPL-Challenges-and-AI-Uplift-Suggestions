@@ -74,11 +74,11 @@
         }
         .modal-content {
             background-color: #ffffff;
-            max-width: 900px;
+            max-width: 950px; /* Increased from 900px */
             width: 95%;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 1.5rem;
+            padding: 2rem; /* Increased padding */
             border-radius: 1rem;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
             position: relative;
@@ -86,9 +86,9 @@
         }
         .modal-close-button {
             position: absolute;
-            top: 0.75rem;
-            right: 1.25rem;
-            font-size: 2rem;
+            top: 1rem; /* Adjusted position */
+            right: 1.5rem; /* Adjusted position */
+            font-size: 2.5rem; /* Increased size */
             cursor: pointer;
             color: #1f2a52;
             line-height: 1;
@@ -101,8 +101,9 @@
         }
         .solutions-table td {
             border-bottom: 1px solid #e0e0e0;
-            padding: 12px 8px;
+            padding: 16px 10px; /* Increased padding */
             vertical-align: top;
+            font-size: 1.05rem; /* Increased font size */
         }
         .solutions-table tr:last-child td {
             border-bottom: none;
@@ -116,45 +117,46 @@
 </head>
 <body class="color-body-bg p-4 md:p-8 min-h-screen">
 
-    <div class="max-w-4xl mx-auto">
+    <!-- Increased overall maximum width of the main container -->
+    <div class="max-w-5xl mx-auto">
         
         <!-- Main Header -->
-        <h1 class="text-3xl md:text-4xl font-extrabold mb-2 color-dark-indigo-text">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-3 color-dark-indigo-text">
             RPL Challenges and AI Uplift Suggestions
         </h1>
-        <p class="text-lg color-secondary-text mb-8">
+        <p class="text-xl color-secondary-text mb-10">
             Social, Technical, and Organisational challenges can be a road-block for students, but AI can assist within the workflow for the student and the organisation.
         </p>
 
         <!-- Tabs Navigation -->
-        <div id="tabs-nav" class="flex flex-col sm:flex-row gap-2 mb-6 p-1 color-tabs-nav-bg rounded-xl shadow-lg">
-            <button data-tab="social" class="tab-button w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 tab-button-active">
+        <div id="tabs-nav" class="flex flex-col sm:flex-row gap-3 mb-8 p-1 color-tabs-nav-bg rounded-xl shadow-lg">
+            <button data-tab="social" class="tab-button w-full py-4 px-6 rounded-xl text-lg font-semibold transition-all duration-300 tab-button-active">
                 Social / Psychological Challenges
             </button>
-            <button data-tab="technical" class="tab-button w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 tab-button-inactive">
+            <button data-tab="technical" class="tab-button w-full py-4 px-6 rounded-xl text-lg font-semibold transition-all duration-300 tab-button-inactive">
                 Technical / Logistical Challenges
             </button>
-            <button data-tab="organisational" class="tab-button w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 tab-button-inactive">
+            <button data-tab="organisational" class="tab-button w-full py-4 px-6 rounded-xl text-lg font-semibold transition-all duration-300 tab-button-inactive">
                 Organisational / Systemic Challenges
             </button>
         </div>
 
         <!-- Tab Content Containers -->
-        <div id="tab-content" class="space-y-6">
+        <div id="tab-content" class="space-y-8">
 
             <!-- Social / Psychological Challenges Tab -->
             <div id="content-social" class="tab-content block">
-                <div class="color-card-bg p-6 rounded-xl shadow-xl border border-[#abb5bf]/50">
-                    <h3 class="text-2xl font-bold mb-4 border-b-2 table-border-accent pb-2 color-dark-indigo-text">Social / Psychological Challenges (The Human Burden)</h3>
+                <div class="color-card-bg p-8 rounded-xl shadow-xl border border-[#abb5bf]/50">
+                    <h3 class="text-3xl font-bold mb-5 border-b-2 table-border-accent pb-3 color-dark-indigo-text">Social / Psychological Challenges (The Human Burden)</h3>
                     
-                    <table class="challenge-table min-w-full text-left text-sm md:text-base border-collapse">
+                    <table class="challenge-table min-w-full text-left text-base md:text-lg border-collapse">
                         <thead>
                             <tr class="border-b table-border-accent">
                                 <!-- Table Header Row with Button -->
-                                <th class="py-2 font-bold w-1/3">Challenge</th>
-                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-1">
+                                <th class="py-3 font-bold w-1/3">Challenge</th>
+                                <th class="py-3 font-bold w-2/3 flex justify-between items-center pr-2">
                                     <span>Explanation</span>
-                                    <button data-modal-target="social" class="reveal-ai-button py-2 px-4 rounded-full text-xs font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
+                                    <button data-modal-target="social" class="reveal-ai-button py-3 px-5 rounded-full text-base font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
                                         AI Uplift
                                     </button>
                                 </th>
@@ -162,20 +164,20 @@
                         </thead>
                         <tbody>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">The "Blank Page" Syndrome</td>
-                                <td class="py-3">The emotional difficulty in translating implicit, 'tacit' job knowledge into explicit, formal written evidence for a portfolio. Learners don't know where to start.</td>
+                                <td class="py-4 font-medium">The "Blank Page" Syndrome</td>
+                                <td class="py-4">The emotional difficulty in translating implicit, 'tacit' job knowledge into explicit, formal written evidence for a portfolio. Learners don't know where to start.</td>
                             </tr>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">The Confidence Gap</td>
-                                <td class="py-3">Lack of formal academic literacy means learners struggle to articulate high-level professional skills using the correct formal terminology, leading to their experience being undervalued.</td>
+                                <td class="py-4 font-medium">The Confidence Gap</td>
+                                <td class="py-4">Lack of formal academic literacy means learners struggle to articulate high-level professional skills using the correct formal terminology, leading to their experience being undervalued.</td>
                             </tr>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">Validating the Unique Story</td>
-                                <td class="py-3">The process can feel isolating and bureaucratic when trying to force a unique, non-linear career path to fit rigid, standardised unit requirements.</td>
+                                <td class="py-4 font-medium">Validating the Unique Story</td>
+                                <td class="py-4">The process can feel isolating and bureaucratic when trying to force a unique, non-linear career path to fit rigid, standardised unit requirements.</td>
                             </tr>
                             <tr>
-                                <td class="py-3 font-medium">Reliving Experience as Evidence</td>
-                                <td class="py-3">The mental and emotional effort required to recall, document, and present life experience in a high-stakes assessment format causes applicant fatigue and burnout.</td>
+                                <td class="py-4 font-medium">Reliving Experience as Evidence</td>
+                                <td class="py-4">The mental and emotional effort required to recall, document, and present life experience in a high-stakes assessment format causes applicant fatigue and burnout.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -184,17 +186,17 @@
 
             <!-- Technical / Logistical Challenges Tab -->
             <div id="content-technical" class="tab-content hidden">
-                <div class="color-card-bg p-6 rounded-xl shadow-xl border border-[#abb5bf]/50">
-                    <h3 class="text-2xl font-bold mb-4 border-b-2 table-border-accent pb-2 color-dark-indigo-text">Technical / Logistical Challenges (The Manual Friction)</h3>
+                <div class="color-card-bg p-8 rounded-xl shadow-xl border border-[#abb5bf]/50">
+                    <h3 class="text-3xl font-bold mb-5 border-b-2 table-border-accent pb-3 color-dark-indigo-text">Technical / Logistical Challenges (The Manual Friction)</h3>
                     
-                    <table class="challenge-table min-w-full text-left text-sm md:text-base border-collapse">
+                    <table class="challenge-table min-w-full text-left text-base md:text-lg border-collapse">
                         <thead>
                             <tr class="border-b table-border-accent">
                                 <!-- Table Header Row with Button -->
                                 <th class="py-2 font-bold w-1/3">Challenge</th>
-                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-1">
+                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-2">
                                     <span>Explanation</span>
-                                    <button data-modal-target="technical" class="reveal-ai-button py-2 px-4 rounded-full text-xs font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
+                                    <button data-modal-target="technical" class="reveal-ai-button py-3 px-5 rounded-full text-base font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
                                         AI Uplift
                                     </button>
                                 </th>
@@ -202,20 +204,20 @@
                         </thead>
                         <tbody>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">Evidence Fragmentation</td>
-                                <td class="py-3">Prior learning proof is scattered across various formats: old emails, job photos, foreign language certificates. Manual collection and digitisation is a massive time sink.</td>
+                                <td class="py-4 font-medium">Evidence Fragmentation</td>
+                                <td class="py-4">Prior learning proof is scattered across various formats: old emails, job photos, foreign language certificates. Manual collection and digitisation is a massive time sink.</td>
                             </tr>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">The Mapping Time Sink</td>
-                                <td class="py-3">Learners must manually link their evidence to complex competency standards or units of outcome—a painstaking clerical task requiring deep framework knowledge.</td>
+                                <td class="py-4 font-medium">The Mapping Time Sink</td>
+                                <td class="py-4">Learners must manually link their evidence to complex competency standards or units of outcome—a painstaking clerical task requiring deep framework knowledge.</td>
                             </tr>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">Limited Self-Assessment</td>
-                                <td class="py-3">Without sophisticated tools, learners cannot accurately gauge their readiness or identify crucial gaps before submitting, leading to wasted effort on a failed application.</td>
+                                <td class="py-4 font-medium">Limited Self-Assessment</td>
+                                <td class="py-4">Without sophisticated tools, learners cannot accurately gauge their readiness or identify crucial gaps before submitting, leading to wasted effort on a failed application.</td>
                             </tr>
                             <tr>
-                                <td class="py-3 font-medium">Non-Standard Formats</td>
-                                <td class="py-3">The assessor needs to review evidence in incompatible formats (e.g., video of practice, non-English documents), requiring extra time and resources for translation and interpretation.</td>
+                                <td class="py-4 font-medium">Non-Standard Formats</td>
+                                <td class="py-4">The assessor needs to review evidence in incompatible formats (e.g., video of practice, non-English documents), requiring extra time and resources for translation and interpretation.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -224,17 +226,17 @@
 
             <!-- Organisational / Systemic Challenges Tab -->
             <div id="content-organisational" class="tab-content hidden">
-                <div class="color-card-bg p-6 rounded-xl shadow-xl border border-[#abb5bf]/50">
-                    <h3 class="text-2xl font-bold mb-4 border-b-2 table-border-accent pb-2 color-dark-indigo-text">Organisational / Systemic Challenges (The Institutional Friction)</h3>
+                <div class="color-card-bg p-8 rounded-xl shadow-xl border border-[#abb5bf]/50">
+                    <h3 class="text-3xl font-bold mb-5 border-b-2 table-border-accent pb-3 color-dark-indigo-text">Organisational / Systemic Challenges (The Institutional Friction)</h3>
                     
-                    <table class="challenge-table min-w-full text-left text-sm md:text-base border-collapse">
+                    <table class="challenge-table min-w-full text-left text-base md:text-lg border-collapse">
                         <thead>
                             <tr class="border-b table-border-accent">
                                 <!-- Table Header Row with Button -->
                                 <th class="py-2 font-bold w-1/3">Challenge</th>
-                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-1">
+                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-2">
                                     <span>Explanation</span>
-                                    <button data-modal-target="organisational" class="reveal-ai-button py-2 px-4 rounded-full text-xs font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
+                                    <button data-modal-target="organisational" class="reveal-ai-button py-3 px-5 rounded-full text-base font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
                                         AI Uplift
                                     </button>
                                 </th>
@@ -242,24 +244,24 @@
                         </thead>
                         <tbody>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">Bureaucratic Overload</td>
-                                <td class="py-3">RPL is often governed by dense, complex policy documents and handbooks. Navigating these rules to simply start the application is a significant barrier to entry.</td>
+                                <td class="py-4 font-medium">Bureaucratic Overload</td>
+                                <td class="py-4">RPL is often governed by dense, complex policy documents and handbooks. Navigating these rules to simply start the application is a significant barrier to entry.</td>
                             </tr>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">Inconsistent Support</td>
-                                <td class="py-3">Quality of support relies solely on the availability of a single human advisor. This lack of a systemized support structure creates variable and unreliable learner experiences.</td>
+                                <td class="py-4 font-medium">Inconsistent Support</td>
+                                <td class="py-4">Quality of support relies solely on the availability of a single human advisor. This lack of a systemized support structure creates variable and unreliable learner experiences.</td>
                             </tr>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">The Cost-Benefit Threshold</td>
-                                <td class="py-3">The time and financial costs (fees, effort, opportunity cost) are often so high and the outcome so uncertain that many candidates abandon the process.</td>
+                                <td class="py-4 font-medium">The Cost-Benefit Threshold</td>
+                                <td class="py-4">The time and financial costs (fees, effort, opportunity cost) are often so high and the outcome so uncertain that many candidates abandon the process.</td>
                             </tr>
                             <tr class="border-b">
-                                <td class="py-3 font-medium">Administrative Delays</td>
-                                <td class="py-3">Once submitted, the assessor's heavy, manual workload means applications can take months for a decision, stalling the learner’s educational or career progression.</td>
+                                <td class="py-4 font-medium">Administrative Delays</td>
+                                <td class="py-4">Once submitted, the assessor's heavy, manual workload means applications can take months for a decision, stalling the learner’s educational or career progression.</td>
                             </tr>
                             <tr>
-                                <td class="py-3 font-medium">Lack of AI Governance</td>
-                                <td class="py-3">Institutions lack established, clear policies on the ethical, fair, and responsible use of AI in recognition practices, creating risk and uncertainty for all stakeholders.</td>
+                                <td class="py-4 font-medium">Lack of AI Governance</td>
+                                <td class="py-4">Institutions lack established, clear policies on the ethical, fair, and responsible use of AI in recognition practices, creating risk and uncertainty for all stakeholders.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -274,19 +276,19 @@
         <div class="modal-content">
             <button class="modal-close-button social-close-button">&times;</button>
             
-            <h2 class="text-3xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-2">
+            <h2 class="text-4xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-3">
                 AI Uplift: Social & Psychological Challenges
             </h2>
-            <p class="color-secondary-text mb-6">
+            <p class="color-secondary-text text-lg mb-8">
                 AI acts as a co-pilot, moving past the emotional barriers by transforming passive experience into structured, assessable evidence.
             </p>
 
-            <table class="solutions-table min-w-full text-left text-sm md:text-base border-collapse rounded-lg overflow-hidden">
+            <table class="solutions-table min-w-full text-left border-collapse rounded-lg overflow-hidden">
                 <thead>
                     <tr class="text-white">
-                        <th class="py-3 px-4 font-bold w-1/5">Challenge Addressed</th>
-                        <th class="py-3 px-4 font-bold w-1/5">AI Tool</th>
-                        <th class="py-3 px-4 font-bold w-3/5">Action & Benefit</th>
+                        <th class="py-4 px-5 font-bold w-1/5">Challenge Addressed</th>
+                        <th class="py-4 px-5 font-bold w-1/5">AI Tool</th>
+                        <th class="py-4 px-5 font-bold w-3/5">Action & Benefit</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -332,19 +334,19 @@
         <div class="modal-content">
             <button class="modal-close-button technical-close-button">&times;</button>
             
-            <h2 class="text-3xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-2">
+            <h2 class="text-4xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-3">
                 AI Uplift: Technical & Logistical Challenges
             </h2>
-            <p class="color-secondary-text mb-6">
+            <p class="color-secondary-text text-lg mb-8">
                 AI and automation drastically reduce the administrative friction, freeing up time for both the learner and the assessor.
             </p>
 
-            <table class="solutions-table min-w-full text-left text-sm md:text-base border-collapse rounded-lg overflow-hidden">
+            <table class="solutions-table min-w-full text-left border-collapse rounded-lg overflow-hidden">
                 <thead>
                     <tr class="text-white">
-                        <th class="py-3 px-4 font-bold w-1/5">Challenge Addressed</th>
-                        <th class="py-3 px-4 font-bold w-1/5">AI Tool</th>
-                        <th class="py-3 px-4 font-bold w-3/5">Action & Benefit</th>
+                        <th class="py-4 px-5 font-bold w-1/5">Challenge Addressed</th>
+                        <th class="py-4 px-5 font-bold w-1/5">AI Tool</th>
+                        <th class="py-4 px-5 font-bold w-3/5">Action & Benefit</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -390,19 +392,19 @@
         <div class="modal-content">
             <button class="modal-close-button organisational-close-button">&times;</button>
             
-            <h2 class="text-3xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-2">
+            <h2 class="text-4xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-3">
                 AI Uplift: Organisational & Systemic Challenges
             </h2>
-            <p class="color-secondary-text mb-6">
+            <p class="color-secondary-text text-lg mb-8">
                 AI streamlines institutional processes, increasing transparency and providing personalized support at scale.
             </p>
 
-            <table class="solutions-table min-w-full text-left text-sm md:text-base border-collapse rounded-lg overflow-hidden">
+            <table class="solutions-table min-w-full text-left border-collapse rounded-lg overflow-hidden">
                 <thead>
                     <tr class="text-white">
-                        <th class="py-3 px-4 font-bold w-1/5">Challenge Addressed</th>
-                        <th class="py-3 px-4 font-bold w-1/5">AI Tool</th>
-                        <th class="py-3 px-4 font-bold w-3/5">Action & Benefit</th>
+                        <th class="py-4 px-5 font-bold w-1/5">Challenge Addressed</th>
+                        <th class="py-4 px-5 font-bold w-1/5">AI Tool</th>
+                        <th class="py-4 px-5 font-bold w-3/5">Action & Benefit</th>
                     </tr>
                 </thead>
                 <tbody>

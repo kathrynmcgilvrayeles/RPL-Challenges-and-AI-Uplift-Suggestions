@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPL Challenges & AI Solutions</title>
+    <!-- Load Poppins from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Brand Colors - Updated for Light/Clean Look */
+        .color-dark-indigo-text { color: #1f2a52; } /* Dark Blue/Text */
+        .color-cyan-accent { background-color: #00bec7; }
+        .color-cyan-accent-text { color: #00bec7; }
+        .color-secondary-text { color: #4b6b74; } /* Darker secondary text */
+        
+        .color-body-bg { background-color: #f9f9f9; } /* Near-white Body Background */
+        .color-card-bg { background-color: #ffffff; } /* Pure White Cards */
+        .color-tabs-nav-bg { background-color: #e0e7ee; } /* Light Grey for Nav Container */
+        .color-solution-bg { background-color: #d2f0f0; } /* Very light cyan for solution boxes */
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9; 
+        }
+        
+        /* Typography adjustments for light mode */
+        h1, h2, h3 { color: #1f2a52; } /* Dark Indigo for headings */
+        p { color: #4b6b74; } /* Secondary text color */
+
+        /* Tab Buttons */
+        .tab-button-active {
+            background-color: #00bec7 !important; /* Cyan for active tab */
+            color: white !important; 
+            box-shadow: 0 4px 6px -1px rgba(0, 190, 199, 0.3), 0 2px 4px -1px rgba(0, 190, 199, 0.1);
+        }
+        .tab-button-inactive {
+            background-color: transparent !important;
+            color: #1f2a52 !important; /* Dark text for inactive tab */
+            border: 1px solid #abb5bf;
+        }
+
+        /* Table specific styles for light mode contrast */
+        .challenge-table th { color: #00bec7; } /* Cyan for table headers */
+        .challenge-table td { color: #1f2a52; } /* Dark text for table content */
+        .challenge-table tr { border-color: #e0e0e0; } /* Light border */
+        .table-border-accent { border-color: #00bec7 !important; } /* Cyan accent border */
+
+        /* AI Solutions text styles */
+        .ai-solution-tool { color: #1f2a52; font-weight: 600; }
+        .ai-solution-action { color: #4b6b74; }
+
+        /* Custom style for the button placement container */
+        .header-content-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(31, 42, 82, 0.9); /* Dark Indigo with transparency */
+            display: none; /* Initially hidden, JS will set to flex */
+            justify-content: center;
+            align-items: center;
+            z-index: 50; /* Above all other content */
+            padding: 1rem;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            max-width: 900px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .modal-close-button {
+            position: absolute;
+            top: 0.75rem;
+            right: 1.25rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #1f2a52;
+            line-height: 1;
+        }
+        
+        /* New table style for solutions */
+        .solutions-table th {
+            color: white;
+            background-color: #00bec7;
+        }
+        .solutions-table td {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 12px 8px;
+            vertical-align: top;
+        }
+        .solutions-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="color-body-bg p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Main Header -->
+        <h1 class="text-3xl md:text-4xl font-extrabold mb-2 color-dark-indigo-text">
+            RPL Challenges and AI Uplift Suggestions
+        </h1>
+        <p class="text-lg color-secondary-text mb-8">
+            Social, Technical, and Organisational challenges can be a road-block for students, but AI can assist within the workflow for the student and the organisation.
+        </p>
+
+        <!-- Tabs Navigation -->
+        <div id="tabs-nav" class="flex flex-col sm:flex-row gap-2 mb-6 p-1 color-tabs-nav-bg rounded-xl shadow-lg">
+            <button data-tab="social" class="tab-button w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 tab-button-active">
+                Social / Psychological Challenges
+            </button>
+            <button data-tab="technical" class="tab-button w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 tab-button-inactive">
+                Technical / Logistical Challenges
+            </button>
+            <button data-tab="organisational" class="tab-button w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 tab-button-inactive">
+                Organisational / Systemic Challenges
+            </button>
+        </div>
+
+        <!-- Tab Content Containers -->
+        <div id="tab-content" class="space-y-6">
+
+            <!-- Social / Psychological Challenges Tab -->
+            <div id="content-social" class="tab-content block">
+                <div class="color-card-bg p-6 rounded-xl shadow-xl border border-[#abb5bf]/50">
+                    <h3 class="text-2xl font-bold mb-4 border-b-2 table-border-accent pb-2 color-dark-indigo-text">Social / Psychological Challenges (The Human Burden)</h3>
+                    
+                    <table class="challenge-table min-w-full text-left text-sm md:text-base border-collapse">
+                        <thead>
+                            <tr class="border-b table-border-accent">
+                                <!-- Table Header Row with Button -->
+                                <th class="py-2 font-bold w-1/3">Challenge</th>
+                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-1">
+                                    <span>Explanation</span>
+                                    <button data-modal-target="social" class="reveal-ai-button py-2 px-4 rounded-full text-xs font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
+                                        AI Uplift
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">The "Blank Page" Syndrome</td>
+                                <td class="py-3">The emotional difficulty in translating implicit, 'tacit' job knowledge into explicit, formal written evidence for a portfolio. Learners don't know where to start.</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">The Confidence Gap</td>
+                                <td class="py-3">Lack of formal academic literacy means learners struggle to articulate high-level professional skills using the correct formal terminology, leading to their experience being undervalued.</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">Validating the Unique Story</td>
+                                <td class="py-3">The process can feel isolating and bureaucratic when trying to force a unique, non-linear career path to fit rigid, standardised unit requirements.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-medium">Reliving Experience as Evidence</td>
+                                <td class="py-3">The mental and emotional effort required to recall, document, and present life experience in a high-stakes assessment format causes applicant fatigue and burnout.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Technical / Logistical Challenges Tab -->
+            <div id="content-technical" class="tab-content hidden">
+                <div class="color-card-bg p-6 rounded-xl shadow-xl border border-[#abb5bf]/50">
+                    <h3 class="text-2xl font-bold mb-4 border-b-2 table-border-accent pb-2 color-dark-indigo-text">Technical / Logistical Challenges (The Manual Friction)</h3>
+                    
+                    <table class="challenge-table min-w-full text-left text-sm md:text-base border-collapse">
+                        <thead>
+                            <tr class="border-b table-border-accent">
+                                <!-- Table Header Row with Button -->
+                                <th class="py-2 font-bold w-1/3">Challenge</th>
+                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-1">
+                                    <span>Explanation</span>
+                                    <button data-modal-target="technical" class="reveal-ai-button py-2 px-4 rounded-full text-xs font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
+                                        AI Uplift
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">Evidence Fragmentation</td>
+                                <td class="py-3">Prior learning proof is scattered across various formats: old emails, job photos, foreign language certificates. Manual collection and digitisation is a massive time sink.</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">The Mapping Time Sink</td>
+                                <td class="py-3">Learners must manually link their evidence to complex competency standards or units of outcome—a painstaking clerical task requiring deep framework knowledge.</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">Limited Self-Assessment</td>
+                                <td class="py-3">Without sophisticated tools, learners cannot accurately gauge their readiness or identify crucial gaps before submitting, leading to wasted effort on a failed application.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-medium">Non-Standard Formats</td>
+                                <td class="py-3">The assessor needs to review evidence in incompatible formats (e.g., video of practice, non-English documents), requiring extra time and resources for translation and interpretation.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Organisational / Systemic Challenges Tab -->
+            <div id="content-organisational" class="tab-content hidden">
+                <div class="color-card-bg p-6 rounded-xl shadow-xl border border-[#abb5bf]/50">
+                    <h3 class="text-2xl font-bold mb-4 border-b-2 table-border-accent pb-2 color-dark-indigo-text">Organisational / Systemic Challenges (The Institutional Friction)</h3>
+                    
+                    <table class="challenge-table min-w-full text-left text-sm md:text-base border-collapse">
+                        <thead>
+                            <tr class="border-b table-border-accent">
+                                <!-- Table Header Row with Button -->
+                                <th class="py-2 font-bold w-1/3">Challenge</th>
+                                <th class="py-2 font-bold w-2/3 flex justify-between items-center pr-1">
+                                    <span>Explanation</span>
+                                    <button data-modal-target="organisational" class="reveal-ai-button py-2 px-4 rounded-full text-xs font-bold text-white shadow-lg transition-all duration-300 color-cyan-accent hover:bg-[#00a9b3] whitespace-nowrap">
+                                        AI Uplift
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">Bureaucratic Overload</td>
+                                <td class="py-3">RPL is often governed by dense, complex policy documents and handbooks. Navigating these rules to simply start the application is a significant barrier to entry.</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">Inconsistent Support</td>
+                                <td class="py-3">Quality of support relies solely on the availability of a single human advisor. This lack of a systemized support structure creates variable and unreliable learner experiences.</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">The Cost-Benefit Threshold</td>
+                                <td class="py-3">The time and financial costs (fees, effort, opportunity cost) are often so high and the outcome so uncertain that many candidates abandon the process.</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3 font-medium">Administrative Delays</td>
+                                <td class="py-3">Once submitted, the assessor's heavy, manual workload means applications can take months for a decision, stalling the learner’s educational or career progression.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-medium">Lack of AI Governance</td>
+                                <td class="py-3">Institutions lack established, clear policies on the ethical, fair, and responsible use of AI in recognition practices, creating risk and uncertainty for all stakeholders.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- 1. AI Solutions Modal - SOCIAL -->
+    <div id="ai-solutions-social-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button social-close-button">&times;</button>
+            
+            <h2 class="text-3xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-2">
+                AI Uplift: Social & Psychological Challenges
+            </h2>
+            <p class="color-secondary-text mb-6">
+                AI acts as a co-pilot, moving past the emotional barriers by transforming passive experience into structured, assessable evidence.
+            </p>
+
+            <table class="solutions-table min-w-full text-left text-sm md:text-base border-collapse rounded-lg overflow-hidden">
+                <thead>
+                    <tr class="text-white">
+                        <th class="py-3 px-4 font-bold w-1/5">Challenge Addressed</th>
+                        <th class="py-3 px-4 font-bold w-1/5">AI Tool</th>
+                        <th class="py-3 px-4 font-bold w-3/5">Action & Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Solution 1: Blank Page Syndrome -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">The "Blank Page" Syndrome</td>
+                        <td class="font-medium color-dark-indigo-text">Feedback AI Assistant</td>
+                        <td class="ai-solution-action">
+                            An AI tool that understands context helps learners walk through a project or skill at work, guiding them to identify assessable evidence points. This provides immediate structure and reduces initial articulation anxiety.
+                        </td>
+                    </tr>
+                     <!-- Solution 2: The Confidence Gap -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">The Confidence Gap</td>
+                        <td class="font-medium color-dark-indigo-text">AI Assisted Podcast Interview</td>
+                        <td class="ai-solution-action">
+                            An AI tool that simulates interviews records the learner's spoken articulation of their skills, transcribes, and analyses for competency alignment. This boosts confidence by moving past written literacy barriers and validating skills in a natural dialogue.
+                        </td>
+                    </tr>
+                    <!-- Solution 3: Validating the Unique Story -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Validating the Unique Story</td>
+                        <td class="font-medium color-dark-indigo-text">AI Resume & Document Drafter</td>
+                        <td class="ai-solution-action">
+                            An AI tool that drafts professional documents assists the learner in drafting formal documents (e.g., resumes, detailed job descriptions) that map unique career experiences to professional language. This ensures the learner's unique path is presented professionally and aligns with organizational standards.
+                        </td>
+                    </tr>
+                    <!-- Solution 4: Reliving Experience as Evidence -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Reliving Experience as Evidence</td>
+                        <td class="font-medium color-dark-indigo-text">Low-Stakes Reflection AI</td>
+                        <td class="ai-solution-action">
+                            An AI tool that guides reflection prompts the learner to reflect on a scenario (not a past trauma) that uses their skill, automatically translating the reflection into a portfolio narrative. This reduces stress and burnout by focusing on *present skill translation* rather than high-stakes past *memory recall* for assessment.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- 2. AI Solutions Modal - TECHNICAL (Updated: Consistent styling and concise text) -->
+    <div id="ai-solutions-technical-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button technical-close-button">&times;</button>
+            
+            <h2 class="text-3xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-2">
+                AI Uplift: Technical & Logistical Challenges
+            </h2>
+            <p class="color-secondary-text mb-6">
+                AI and automation drastically reduce the administrative friction, freeing up time for both the learner and the assessor.
+            </p>
+
+            <table class="solutions-table min-w-full text-left text-sm md:text-base border-collapse rounded-lg overflow-hidden">
+                <thead>
+                    <tr class="text-white">
+                        <th class="py-3 px-4 font-bold w-1/5">Challenge Addressed</th>
+                        <th class="py-3 px-4 font-bold w-1/5">AI Tool</th>
+                        <th class="py-3 px-4 font-bold w-3/5">Action & Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Solution 1: Evidence Fragmentation -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Evidence Fragmentation</td>
+                        <td class="font-medium color-dark-indigo-text">Multi-Document Organiser</td>
+                        <td class="ai-solution-action">
+                            Learner uploads various file types (PDFs, images, transcripts) to a dedicated AI tool. The tool indexes and links all file content to unit criteria, turning fragmented proof into a unified evidence base.
+                        </td>
+                    </tr>
+                    <!-- Solution 2: The Mapping Time Sink (UPDATED with fixed formatting) -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">The Mapping Time Sink</td>
+                        <td class="font-medium color-dark-indigo-text">Automated Competency Mapper</td>
+                        <td class="ai-solution-action">
+                            AI that matches skills to units suggests matching criteria and proficiency levels from evidence summaries, and provides transparent reasoning for its mapping decisions. Tool is constantly updated for alignment with ethical frameworks and changing industry standards. This eliminates manual linking, improving consistency and speeding up initial review.
+                        </td>
+                    </tr>
+                    <!-- Solution 3: Limited Self-Assessment -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Limited Self-Assessment</td>
+                        <td class="font-medium color-dark-indigo-text">Gap Mitigation Assistant</td>
+                        <td class="ai-solution-action">
+                            An AI Assistant identifies gaps in evidence and suggests mitigating actions, such as completing a task or project with an AI chatbot. This allows for just-in-time, targeted skill demonstration to fill knowledge gaps immediately.
+                        </td>
+                    </tr>
+                    <!-- Solution 4: Non-Standard Formats -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Non-Standard Formats</td>
+                        <td class="font-medium color-dark-indigo-text">Multi-Modal Translator</td>
+                        <td class="ai-solution-action">
+                            AI that converts speech/foreign documents automatically transcribes and translates non-English documents, spoken word, or audio/video evidence. This streamlines assessor review and promotes inclusivity.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- 3. AI Solutions Modal - ORGANISATIONAL (UPDATED for AI Governance) -->
+    <div id="ai-solutions-organisational-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button organisational-close-button">&times;</button>
+            
+            <h2 class="text-3xl font-bold color-dark-indigo-text mb-6 border-b-2 color-cyan-accent-text pb-2">
+                AI Uplift: Organisational & Systemic Challenges
+            </h2>
+            <p class="color-secondary-text mb-6">
+                AI streamlines institutional processes, increasing transparency and providing personalized support at scale.
+            </p>
+
+            <table class="solutions-table min-w-full text-left text-sm md:text-base border-collapse rounded-lg overflow-hidden">
+                <thead>
+                    <tr class="text-white">
+                        <th class="py-3 px-4 font-bold w-1/5">Challenge Addressed</th>
+                        <th class="py-3 px-4 font-bold w-1/5">AI Tool</th>
+                        <th class="py-3 px-4 font-bold w-3/5">Action & Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Solution 1: Bureaucratic Overload -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Bureaucratic Overload</td>
+                        <td class="font-medium color-dark-indigo-text">Policy Interpreter Chatbot</td>
+                        <td class="ai-solution-action">
+                            A smart chatbot trained on your policy provides instant, clear, step-by-step guidance through complex handbooks. Navigating these rules to simply start the application is a significant barrier to entry.
+                        </td>
+                    </tr>
+                    <!-- Solution 2: Inconsistent Support -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Inconsistent Support</td>
+                        <td class="font-medium color-dark-indigo-text">AI Support Tier 1</td>
+                        <td class="ai-solution-action">
+                            An automatic query system (Tier 1 support) handles repetitive questions (fees, deadlines, process steps) 24/7. This frees human advisors to focus only on complex, subjective judgment and high-touch learner support.
+                        </td>
+                    </tr>
+                    <!-- Solution 3: The Cost-Benefit Threshold (CONCISED TEXT) -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Cost-Benefit Threshold</td>
+                        <td class="font-medium color-dark-indigo-text">Recognition Calculator</td>
+                        <td class="ai-solution-action">
+                            AI analyses basic inputs (job titles, experience) to provide a preliminary credit estimate, time frame, and likely cost for RPL. This increases transparency and reduces the risk of committing time/money to an uncertain outcome.
+                        </td>
+                    </tr>
+                    <!-- Solution 4: Administrative Delays -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Administrative Delays</td>
+                        <td class="font-medium color-dark-indigo-text">Assessor Workload Triage Engine</td>
+                        <td class="ai-solution-action">
+                            A smart system that organises assessor work reviews submissions, prioritising simple, complete applications for fast-track human review. This reduces average processing time and improves overall administrative efficiency.
+                        </td>
+                    </tr>
+                    <!-- Solution 5 (New): Lack of AI Governance -->
+                    <tr>
+                        <td class="font-medium color-cyan-accent-text">Lack of AI Governance</td>
+                        <td class="font-medium color-dark-indigo-text">AI Policy Generator</td>
+                        <td class="ai-solution-action">
+                            An AI tool that analyses institutional values and existing frameworks to draft foundational AI governance policies (e.g., on data privacy, fairness, and human oversight). This accelerates the creation of the necessary ethical guardrails.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const allRevealButtons = document.querySelectorAll('.reveal-ai-button');
+            
+            // Function to handle tab switching
+            function switchTab(targetId) {
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                    content.classList.remove('block');
+                });
+
+                tabButtons.forEach(button => {
+                    button.classList.remove('tab-button-active');
+                    button.classList.add('tab-button-inactive');
+                });
+
+                const activeContent = document.getElementById(`content-${targetId}`);
+                const activeButton = document.querySelector(`.tab-button[data-tab="${targetId}"]`);
+
+                if (activeContent) {
+                    activeContent.classList.remove('hidden');
+                    activeContent.classList.add('block');
+                }
+                if (activeButton) {
+                    activeButton.classList.remove('tab-button-inactive');
+                    activeButton.classList.add('tab-button-active');
+                }
+            }
+            
+            // Function to handle opening a specific modal
+            function openModal(modalId) {
+                const modal = document.getElementById(`ai-solutions-${modalId}-modal`);
+                if (modal) {
+                    modal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden'; 
+                }
+            }
+
+            // Function to handle closing a specific modal
+            function closeModal(modalId) {
+                const modal = document.getElementById(`ai-solutions-${modalId}-modal`);
+                if (modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; 
+                }
+            }
+
+            // Event listeners for tab buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const targetId = e.target.getAttribute('data-tab');
+                    switchTab(targetId);
+                });
+            });
+
+            // Event listener for the reveal buttons (handles all three buttons)
+            allRevealButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const modalTarget = button.getAttribute('data-modal-target');
+                    openModal(modalTarget);
+                });
+            });
+            
+            // Event listeners for the modal close buttons (using class selectors for ease)
+            document.querySelectorAll('.modal-close-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // Identify which modal the button belongs to by checking the unique class
+                    if (e.target.classList.contains('social-close-button')) {
+                        closeModal('social');
+                    } else if (e.target.classList.contains('technical-close-button')) {
+                        closeModal('technical');
+                    } else if (e.target.classList.contains('organisational-close-button')) {
+                        closeModal('organisational');
+                    }
+                });
+            });
+
+
+            // Initialize to the first tab
+            switchTab('social');
+        });
+    </script>
+</body>
+</html>
